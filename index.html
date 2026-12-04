@@ -36,10 +36,10 @@
         .sub-logo { font-size: 13pt; font-weight: bold; color: #00d4ff; letter-spacing: 2px; margin-top: -2px; text-shadow: 0px 2px 8px rgba(0, 0, 0, 0.9); }
         .player-card { position: relative; overflow: hidden; z-index: 5; width: 100%; max-width: 460px; height: 450px; background: #14161a; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 20px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9); margin: auto 0 !important; flex-shrink: 0; }
         .album-art-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 6; background-size: cover; background-position: center; background-repeat: no-repeat; transition: opacity 0.4s ease; opacity: 1; }
-        .player-video-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; background: #000000; opacity: 0; transition: opacity 0.4s ease; pointer-events: none; overflow: hidden; }
-        .player-card.video-mode .player-video-bg { z-index: 7; opacity: 1; }
+        .player-video-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; background: #000000; opacity: 0; transition: opacity 0.4s ease; pointer-events: none !important; overflow: hidden; }
+        .player-card.video-mode .player-video-bg { z-index: 7; opacity: 1; pointer-events: none !important; }
         .player-card.video-mode .album-art-bg { opacity: 0; }
-        .player-video-bg iframe, #yt-player-element { width: 100% !important; height: 100% !important; border: none !important; transform: scale(1.08) !important; object-fit: cover !important; }
+        .player-video-bg iframe, #yt-player-element { width: 100% !important; height: 100% !important; border: none !important; transform: scale(1.18) !important; transform-origin: center center !important; object-fit: cover !important; pointer-events: none !important; }
         .hover-control { 
             position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 8; 
             display: flex; flex-direction: column; align-items: center; justify-content: center; 
@@ -48,11 +48,27 @@
         }
         
         .player-card:hover .hover-control, .player-card:active .hover-control { 
-            opacity: 1 !important; pointer-events: auto !important;
+            opacity: 1 !important; pointer-events: none;
         }
-        .player-card.touch-active .hover-control { opacity: 1 !important; pointer-events: auto !important; }
+        .player-card:hover .hover-control .play-btn,
+        .player-card:hover .hover-control .volume-container,
+        .player-card:active .hover-control .play-btn,
+        .player-card:active .hover-control .volume-container {
+            pointer-events: auto;
+        }
+        .player-card.touch-active .hover-control { opacity: 1 !important; pointer-events: none; }
+        .player-card.touch-active .hover-control .play-btn,
+        .player-card.touch-active .hover-control .volume-container {
+            pointer-events: auto;
+        }
         .player-card.video-mode .hover-control { opacity: 0; background: rgba(0, 0, 0, 0); pointer-events: none; }
-        .player-card.video-mode:hover .hover-control, .player-card.video-mode:active .hover-control { opacity: 1 !important; background: rgba(0, 0, 0, 0.75) !important; pointer-events: auto !important; }
+        .player-card.video-mode:hover .hover-control, .player-card.video-mode:active .hover-control { opacity: 1 !important; background: rgba(0, 0, 0, 0.75) !important; pointer-events: none; }
+        .player-card.video-mode:hover .hover-control .play-btn,
+        .player-card.video-mode:hover .hover-control .volume-container,
+        .player-card.video-mode:active .hover-control .play-btn,
+        .player-card.video-mode:active .hover-control .volume-container {
+            pointer-events: auto;
+        }
         .station-title { font-size: 12pt; font-weight: bold; color: #fc7f03; letter-spacing: 1px; text-shadow: 0 2px 6px rgba(0,0,0,1); }
         .station-subtitle { font-size: 10pt; color: #00d4ff; font-weight: 600; margin-top: -20px; text-shadow: 0 2px 4px rgba(0,0,0,1); }
         .bars-container { display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 35px; margin: 5px 0; transition: opacity 0.3s ease; }
@@ -243,7 +259,7 @@
                             console.warn("⚠️ Error detectado en el reproductor de YouTube.");
                             isPlayerReady = true;
                             if (activeCacheKey) {
-                                localStorage.removeItem(`yt_${activeCacheKey}`);
+                                localStorage.removeItem(`yt_v2_${activeCacheKey}`);
                                 activeCacheKey = "";
                             }
                             fallbackToArtMode(currentTrackGlobal, currentArtistGlobal); 
@@ -443,10 +459,10 @@
             }
 
             async function searchAndPlayVideo(track, artist) {
-                const trackUpper = track.toUpperCase();
-                const artistUpper = artist.toUpperCase();
+                const trackUpper = (track || "").toUpperCase();
+                const artistUpper = (artist || "").toUpperCase();
 
-                if (trackUpper.includes("PRIMERA STEREO") || artistUpper.includes("PRIMERA STEREO") || trackUpper.includes("JINGLE")) {
+                if (!artist || trackUpper.includes("PRIMERA STEREO") || artistUpper.includes("PRIMERA STEREO") || trackUpper.includes("JINGLE")) {
                     artSearchToken++;
                     if (ytPlayer && ytPlayer.stopVideo) { try { ytPlayer.stopVideo(); } catch(e){} }
                     albumArtBg.style.backgroundImage = `url('${defaultLogoUrl}')`;
@@ -459,22 +475,23 @@
                 if (estaBuscandoVideo) return;
                 estaBuscandoVideo = true;
 
-                let cleanTrack = track.replace(/\(.*?\)/g, "").replace(/\[.*?\]/g, "").trim();
-                const videoQuery = `${artist} ${cleanTrack} "Official Video"`;
+                const cleanTrack = track.replace(/\(.*?\)/g, "").replace(/\[.*?\]/g, "").trim();
+                const cleanArtist = artist.replace(/\(.*?\)/g, "").replace(/\[.*?\]/g, "").trim();
+                const normalizedSignature = normalizeText(`${cleanArtist} ${cleanTrack}`);
+                const videoQuery = `${cleanArtist} ${cleanTrack} official video`;
                 
-                // 1ERO: Buscar VIDEO OFICIAL (caché local o YouTube API)
-                const cacheKey = btoa(unescape(encodeURIComponent(videoQuery))); 
+                const cacheKey = btoa(unescape(encodeURIComponent(normalizedSignature))); 
                 activeCacheKey = cacheKey;
-                const cachedVideoId = localStorage.getItem(`yt_${cacheKey}`);
+                const cachedVideoId = localStorage.getItem(`yt_v2_${cacheKey}`);
                 
                 if (cachedVideoId) {
-                    console.log("Video recuperado del caché local (0 cuota consumida):", cachedVideoId);
+                    console.log("Video recuperado del caché v2 (0 cuota consumida):", cachedVideoId);
                     executeVideoLoad(cachedVideoId, track, artist);
                     estaBuscandoVideo = false; 
                     return;
                 }
 
-                console.log("🔍 Canción nueva. Buscando Video Oficial en YouTube con Llave Índice: " + currentKeyIndex + " (Proyecto " + (currentKeyIndex + 1) + ")");
+                console.log("🔍 Canción nueva. Buscando video coincidente con el artista en YouTube con Llave Índice: " + currentKeyIndex);
                 
                 while (currentKeyIndex < YOUTUBE_API_KEYS.length) {
                     const activeKey = YOUTUBE_API_KEYS[currentKeyIndex];
@@ -492,7 +509,9 @@
                         const items = Array.isArray(data.items) ? data.items : [];
 
                         const validVideos = items.filter(item => {
-                            const title = item.snippet.title.toUpperCase();
+                            const rawTitle = item.snippet.title || "";
+                            const title = rawTitle.toUpperCase();
+                            const channelTitle = (item.snippet.channelTitle || "");
                             const isBlockedType = title.includes("COVER") ||
                                 title.includes("KARAOKE") ||
                                 title.includes("LYRICS") ||
@@ -505,23 +524,24 @@
                                 title.includes("INSTRUMENTAL") ||
                                 title.includes("LIVE") ||
                                 title.includes("EN VIVO");
-                            const hasOfficialTag = title.includes("OFFICIAL VIDEO") ||
-                                title.includes("VIDEO OFICIAL") ||
-                                title.includes("OFFICIAL MUSIC VIDEO") ||
-                                title.includes("M/V") ||
-                                title.includes("MV");
-                            return !isBlockedType && hasOfficialTag;
+                            const matchesArtist = artistMatches(cleanArtist, rawTitle) || artistMatches(cleanArtist, channelTitle);
+                            const matchesSong = trackMatches(cleanTrack, rawTitle);
+                            return !isBlockedType && matchesArtist && matchesSong;
                         });
 
-                        const validVideo = validVideos[0];
+                        const officialFirst = validVideos.find(v => {
+                            const t = (v.snippet.title || "").toUpperCase();
+                            return t.includes("OFFICIAL VIDEO") || t.includes("VIDEO OFICIAL") || t.includes("OFFICIAL MUSIC VIDEO") || t.includes("M/V") || t.includes("MV");
+                        });
+
+                        const validVideo = officialFirst || validVideos[0];
 
                         if (validVideo) {
-                            localStorage.setItem(`yt_${cacheKey}`, validVideo.id.videoId);
+                            localStorage.setItem(`yt_v2_${cacheKey}`, validVideo.id.videoId);
                             executeVideoLoad(validVideo.id.videoId, track, artist);
                             estaBuscandoVideo = false; 
                             return; 
                         } else {
-                            // 2DO y 3ERO: Si no hay video oficial, buscar carátula y si falla, logo por defecto
                             fallbackToArtMode(track, artist);
                             estaBuscandoVideo = false;
                             return;
