@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <!-- Build v11 - Primera Stereo -->
+    <!-- Build v12 - Primera Stereo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>:::PRIMERA STEREO 📻 RADIO VIDEO ONLINE:::</title>
     <link rel="manifest" href="manifest.json">
@@ -25,9 +25,8 @@
 
         .controls-hidden { opacity: 0 !important; pointer-events: none !important; }
 
-        .header-section { z-index: 10; width: 100%; margin-top: 0px; flex-shrink: 0; }
-        .main-logo { font-size: 22pt; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; background: linear-gradient(45deg, #ff7b00, #ffae00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0px 4px 10px rgba(0,0,0,0.3); }
-        .sub-logo { font-size: 13pt; font-weight: bold; color: #00d4ff; letter-spacing: 2px; margin-top: -2px; text-shadow: 0px 2px 8px rgba(0, 0, 0, 0.9); }
+        .header-section { z-index: 10; width: 100%; display: flex; align-items: center; justify-content: center; margin-top: 0px; flex-shrink: 0; }
+        .header-logo-img { max-width: 92%; max-height: 76px; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0px 4px 10px rgba(0, 0, 0, 0.85)); }
         .player-card { position: relative; overflow: hidden; z-index: 5; width: 100%; max-width: 500px; height: 350px; background: #14161a; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 20px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9); margin: 0 !important; flex-shrink: 0; }
         .album-art-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 6; background-size: cover; background-position: center; background-repeat: no-repeat; background-color: #0b0c10; transition: opacity 0.4s ease; opacity: 1; }
         .album-art-bg.default-logo-mode { background-size: contain !important; background-position: center center !important; background-color: #0b0c10 !important; }
@@ -96,15 +95,14 @@
         .social-btn.google-play:hover { background: #20e8c7; }
         .social-btn.whatsapp:hover { background: #20e825; }
         .copyright { font-size: 8pt; color: #00d4ff; line-height: 1.3; }
-        @media (max-height: 660px) or (max-width: 480px) { .player-card, .status-badge { max-width: 340px; font-size: 8pt; } .player-card { height: 290px; } .main-logo { font-size: 18pt; } .play-btn { width: 55px; height: 55px; font-size: 20px; } .bars-container { height: 25px; } }
+        @media (max-height: 660px) or (max-width: 480px) { .player-card, .status-badge { max-width: 340px; font-size: 8pt; } .player-card { height: 290px; } .header-logo-img { max-height: 62px; } .play-btn { width: 55px; height: 55px; font-size: 20px; } .bars-container { height: 25px; } }
     </style>
 </head>
 <body>
 
     <div class="app-container" id="main-app">
         <div class="header-section">
-            <h1 class="main-logo">Primera Stereo</h1>
-            <div class="sub-logo">Radio Video Online</div>
+            <img src="https://primerastereo.netlify.app/LOGO%202026.png" alt="Primera Stereo Radio Video Online" class="header-logo-img">
         </div>
 
         <div class="player-card art-mode" id="player-card">
