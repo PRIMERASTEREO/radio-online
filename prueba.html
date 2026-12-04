@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <!-- Build v17 - Primera Stereo -->
+    <!-- Build v18 - Primera Stereo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title> 📻 PRIMERA STEREO RADIO VIDEO ONLINE 📻 </title>
+    <title>:::PRIMERA STEREO 📻 RADIO VIDEO ONLINE:::</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0b0c10">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -95,6 +95,12 @@
         .social-btn.google-play:hover { background: #20e8c7; }
         .social-btn.whatsapp:hover { background: #20e825; }
         .copyright { font-size: 8pt; color: #00d4ff; line-height: 1.3; }
+        @media (max-height: 768px) and (min-width: 481px) {
+            .header-logo-img { max-height: 112px; }
+            .header-section { margin-bottom: -22px; }
+            .player-card { height: 315px; }
+            .status-badge { padding: 9px 14px; min-height: 40px; margin-top: 2px; margin-bottom: 4px; }
+        }
         @media (max-height: 660px) or (max-width: 480px) { .player-card, .status-badge { max-width: 340px; font-size: 8pt; } .player-card { height: 290px; } .header-logo-img { max-height: 96px; } .header-section { margin-bottom: -18px; } .play-btn { width: 55px; height: 55px; font-size: 20px; } .bars-container { height: 25px; } }
     </style>
 </head>
@@ -383,7 +389,7 @@
                 return expWords.every(w => cand.includes(w));
             }
 
-            function isOfficialVideoCandidate(item) {
+            function isOfficialVideoCandidate(item, cleanArtist) {
                 const rawTitle = (item.snippet && item.snippet.title) ? item.snippet.title : "";
                 const channelTitle = (item.snippet && item.snippet.channelTitle) ? item.snippet.channelTitle : "";
                 const titleUpper = rawTitle.toUpperCase();
@@ -400,8 +406,11 @@
 
                 const hasOfficialChannel =
                     channelUpper.includes("OFFICIAL") ||
+                    channelUpper.includes("OFICIAL") ||
                     channelUpper.includes("VEVO") ||
-                    channelUpper.includes("MUSIC");
+                    channelUpper.includes("MUSIC") ||
+                    channelUpper.includes("RECORDS") ||
+                    artistMatches(cleanArtist, channelTitle);
 
                 return hasOfficialTag || hasOfficialChannel;
             }
@@ -556,12 +565,14 @@
                             /\bINSTRUMENTAL\b/.test(title) ||
                             /\bLIVE\b/.test(title) ||
                             /\bEN VIVO\b/.test(title) ||
+                            /\bENVIVO\b/.test(title) ||
+                            /\bAUDIO\b/.test(title) ||
                             /\bMEGA JAM\b/.test(title) ||
                             /\bZUMBA\b/.test(title) ||
                             /\bSALSATION\b/.test(title);
                         const matchesArtist = artistMatches(cleanArtist, rawTitle) || artistMatches(cleanArtist, channelTitle);
                         const matchesSong = trackMatches(cleanTrack, rawTitle);
-                        return !isBlockedType && matchesArtist && matchesSong && isOfficialVideoCandidate(item);
+                        return !isBlockedType && matchesArtist && matchesSong && isOfficialVideoCandidate(item, cleanArtist);
                     });
 
                     const officialFirst = validVideos.find(v => {
