@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <!-- Build v15 - Primera Stereo -->
+    <!-- Build v16 - Primera Stereo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title> 📻 PRIMERA STEREO RADIO VIDEO ONLINE 📻 </title>
+    <title>:::PRIMERA STEREO 📻 RADIO VIDEO ONLINE:::</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0b0c10">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -25,8 +25,8 @@
 
         .controls-hidden { opacity: 0 !important; pointer-events: none !important; }
 
-        .header-section { position: relative; z-index: 15; width: 100%; display: flex; align-items: center; justify-content: center; margin-top: 0px; margin-bottom: -24px; pointer-events: none; flex-shrink: 0; }
-        .header-logo-img { max-width: 96%; max-height: 118px; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0px 4px 12px rgba(0, 0, 0, 0.9)); }
+        .header-section { position: relative; z-index: 15; width: 100%; display: flex; align-items: center; justify-content: center; margin-top: 0px; margin-bottom: -26px; pointer-events: none; flex-shrink: 0; }
+        .header-logo-img { max-width: 96%; max-height: 132px; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0px 4px 12px rgba(0, 0, 0, 0.9)); }
         .player-card { position: relative; overflow: hidden; z-index: 5; width: 100%; max-width: 500px; height: 350px; background: #14161a; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 20px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9); margin: auto 0 !important; flex-shrink: 0; }
         .album-art-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 6; background-size: cover; background-position: center; background-repeat: no-repeat; background-color: #0b0c10; transition: opacity 0.4s ease; opacity: 1; }
         .album-art-bg.default-logo-mode { background-size: contain !important; background-position: center center !important; background-color: #0b0c10 !important; }
@@ -95,7 +95,7 @@
         .social-btn.google-play:hover { background: #20e8c7; }
         .social-btn.whatsapp:hover { background: #20e825; }
         .copyright { font-size: 8pt; color: #00d4ff; line-height: 1.3; }
-        @media (max-height: 660px) or (max-width: 480px) { .player-card, .status-badge { max-width: 340px; font-size: 8pt; } .player-card { height: 290px; } .header-logo-img { max-height: 86px; } .header-section { margin-bottom: -16px; } .play-btn { width: 55px; height: 55px; font-size: 20px; } .bars-container { height: 25px; } }
+        @media (max-height: 660px) or (max-width: 480px) { .player-card, .status-badge { max-width: 340px; font-size: 8pt; } .player-card { height: 290px; } .header-logo-img { max-height: 96px; } .header-section { margin-bottom: -18px; } .play-btn { width: 55px; height: 55px; font-size: 20px; } .bars-container { height: 25px; } }
     </style>
 </head>
 <body>
@@ -165,7 +165,7 @@
 
     <script>
         const banners = [
-            { img: "https://primerastereoradiovideoonline.netlify.app/El%20Arca%20Grill.png", link: "https://instagram.com/elarcagrillunico" },
+            { img: "https://primerastereoprueba.netlify.app/El%20Arca%20Grill.png", link: "https://instagram.com/elarcagrillunico" },
             { img: "https://primerastereo.netlify.app/disponible2.jpg", link: "https://api.whatsapp.com/send?phone=+5804127097429" },
             { img: "https://primerastereo.netlify.app/Alvacom%20Systems.jpg", link: "https://www.instagram.com/alvacomsystems" },
             { img: "https://primerastereo.netlify.app/KINESIOLOGIA2.gif", link: "https://www.instagram.com/nely_alvarez" },
@@ -307,7 +307,7 @@
                     height: '100%', width: '100%', videoId: 'dQw4w9WgXcQ', 
                     playerVars: { 'autoplay': 1, 'controls': 0, 'rel': 0, 'loop': 1, 'mute': 1, 'playsinline': 1, 'disablekb': 1, 'cc_load_policy': 0, 'iv_load_policy': 3, 'origin': window.location.origin },
                     events: {
-                        'onReady': function(event) { event.target.mute(); isPlayerReady = true; if (currentTrackGlobal && currentArtistGlobal) { searchAndPlayVideo(currentTrackGlobal, currentArtistGlobal); } },
+                        'onReady': function(event) { event.target.mute(); isPlayerReady = true; if (currentTrackGlobal) { searchAndPlayVideo(currentTrackGlobal, currentArtistGlobal); } },
                         'onError': function() { 
                             console.warn("⚠️ Error detectado en el reproductor de YouTube.");
                             isPlayerReady = true;
@@ -364,7 +364,8 @@
             function artistMatches(expectedArtist, candidateArtist) {
                 const exp = normalizeText(expectedArtist);
                 const cand = normalizeText(candidateArtist);
-                if (!exp || !cand) return false;
+                if (!exp) return true;
+                if (!cand) return false;
                 if (cand.includes(exp) || exp.includes(cand)) return true;
                 const expWords = exp.split(" ").filter(w => w.length > 2);
                 if (expWords.length === 0) return false;
@@ -577,7 +578,7 @@
                 const trackUpper = (track || "").toUpperCase();
                 const artistUpper = (artist || "").toUpperCase();
 
-                if (!artist || trackUpper.includes("PRIMERA STEREO") || artistUpper.includes("PRIMERA STEREO") || trackUpper.includes("JINGLE")) {
+                if (!track || trackUpper.includes("PRIMERA STEREO") || artistUpper.includes("PRIMERA STEREO") || trackUpper.includes("JINGLE")) {
                     artSearchToken++;
                     if (ytPlayer && ytPlayer.stopVideo) { try { ytPlayer.stopVideo(); } catch(e){} }
                     setArtBackground(defaultLogoUrl, true);
@@ -590,17 +591,23 @@
                 if (estaBuscandoVideo) return;
                 estaBuscandoVideo = true;
 
-                const cleanTrack = track.replace(/\(.*?\)/g, "").replace(/\[.*?\]/g, "").trim();
-                const cleanArtist = artist.replace(/\(.*?\)/g, "").replace(/\[.*?\]/g, "").trim();
-                const normalizedSignature = normalizeText(`${cleanArtist} ${cleanTrack}`);
-                
+                let resolvedArtist = (artist || "").replace(/\(.*?\)/g, "").replace(/\[.*?\]/g, "").trim();
+                let resolvedTrack = (track || "").replace(/\(.*?\)/g, "").replace(/\[.*?\]/g, "").trim();
+
+                if (!resolvedArtist && resolvedTrack.includes(" - ")) {
+                    const parts = resolvedTrack.split(" - ");
+                    resolvedArtist = parts[0].trim();
+                    resolvedTrack = parts.slice(1).join(" - ").trim();
+                }
+
+                const normalizedSignature = normalizeText(`${resolvedArtist} ${resolvedTrack}`);
                 const cacheKey = btoa(unescape(encodeURIComponent(normalizedSignature))); 
                 activeCacheKey = cacheKey;
                 const cachedVideoId = localStorage.getItem(`${CACHE_PREFIX}${cacheKey}`);
                 
                 if (cachedVideoId) {
                     console.log("Video recuperado del caché v5 (0 cuota consumida):", cachedVideoId);
-                    executeVideoLoad(cachedVideoId, track, artist);
+                    executeVideoLoad(cachedVideoId, resolvedTrack, resolvedArtist);
                     estaBuscandoVideo = false; 
                     return;
                 }
@@ -609,11 +616,14 @@
                 console.log("🔍 Canción nueva. Buscando video oficial en YouTube con Llave Índice: " + currentKeyIndex);
 
                 try {
-                    const result = await searchYoutubeCandidate(`${cleanArtist} ${cleanTrack} official video`, cleanArtist, cleanTrack);
+                    const query = resolvedArtist
+                        ? `${resolvedArtist} ${resolvedTrack} official video`
+                        : `${resolvedTrack} official video`;
+                    const result = await searchYoutubeCandidate(query, resolvedArtist, resolvedTrack);
 
                     if (result.exhausted) {
                         console.error("Todas las API Keys del rotador se han agotado hoy.");
-                        fallbackToArtMode(track, artist);
+                        fallbackToArtMode(resolvedTrack, resolvedArtist);
                         estaBuscandoVideo = false;
                         return;
                     }
@@ -624,12 +634,12 @@
                         } catch (e) {
                             cleanupVideoCache();
                         }
-                        executeVideoLoad(result.video.id.videoId, track, artist);
+                        executeVideoLoad(result.video.id.videoId, resolvedTrack, resolvedArtist);
                     } else {
-                        fallbackToArtMode(track, artist);
+                        fallbackToArtMode(resolvedTrack, resolvedArtist);
                     }
                 } catch (error) {
-                    fallbackToArtMode(track, artist);
+                    fallbackToArtMode(resolvedTrack, resolvedArtist);
                 } finally {
                     estaBuscandoVideo = false;
                 }
