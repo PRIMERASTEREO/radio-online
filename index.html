@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <!-- Build v3 - Primera Stereo -->
 <!-- This site is hosted on Netlify. Anyone can build and deploy a site
      like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=ffeef5e5-afe6-48f4-99b6-54ffcdfcac78
      Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
@@ -9,7 +10,7 @@
      like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=de2d202b-8287-4e22-9488-62cf36bbef11
      Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>🎵PRIMERA STEREO 📻 RADIO VIDEO ONLINE🎵</title>
+    <title>:::PRIMERA STEREO 📻 RADIO VIDEO ONLINE:::</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0b0c10">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -35,11 +36,12 @@
         .main-logo { font-size: 22pt; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; background: linear-gradient(45deg, #ff7b00, #ffae00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0px 4px 10px rgba(0,0,0,0.3); }
         .sub-logo { font-size: 13pt; font-weight: bold; color: #00d4ff; letter-spacing: 2px; margin-top: -2px; text-shadow: 0px 2px 8px rgba(0, 0, 0, 0.9); }
         .player-card { position: relative; overflow: hidden; z-index: 5; width: 100%; max-width: 500px; height: 350px; background: #14161a; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 20px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9); margin: auto 0 !important; flex-shrink: 0; }
-        .album-art-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 6; background-size: cover; background-position: center; background-repeat: no-repeat; transition: opacity 0.4s ease; opacity: 1; }
+        .album-art-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 6; background-size: cover; background-position: center; background-repeat: no-repeat; background-color: #0b0c10; transition: opacity 0.4s ease; opacity: 1; }
+        .album-art-bg.default-logo-mode { background-size: contain !important; background-position: center center !important; background-color: #0b0c10 !important; }
         .player-video-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; background: #000000; opacity: 0; transition: opacity 0.4s ease; pointer-events: none !important; overflow: hidden; }
         .player-card.video-mode .player-video-bg { z-index: 7; opacity: 1; pointer-events: none !important; }
         .player-card.video-mode .album-art-bg { opacity: 0; }
-        .player-video-bg iframe, #yt-player-element { width: 100% !important; height: 100% !important; border: none !important; transform: scale(1.14) !important; transform-origin: center center !important; object-fit: cover !important; pointer-events: none !important; }
+        .player-video-bg iframe, #yt-player-element { width: 100% !important; height: 100% !important; border: none !important; transform: scale(1.22) !important; transform-origin: center center !important; object-fit: cover !important; pointer-events: none !important; }
         .hover-control { 
             position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 8; 
             display: flex; flex-direction: column; align-items: center; justify-content: center; 
@@ -113,7 +115,7 @@
         </div>
 
         <div class="player-card art-mode" id="player-card">
-            <div id="album-art-bg" class="album-art-bg"></div>
+            <div id="album-art-bg" class="album-art-bg default-logo-mode"></div>
             <div id="player-video-bg" class="player-video-bg"><div id="yt-player-element"></div></div>
             <div class="hover-control" id="hover-control">
                 <div class="station-title">Primera Stereo</div>
@@ -242,7 +244,16 @@
             
             audioPlayer.src = streamUrl;
             audioPlayer.volume = volumeSlider.value;
-            albumArtBg.style.backgroundImage = `url('${defaultLogoUrl}')`;
+            setArtBackground(defaultLogoUrl, true);
+
+            function setArtBackground(url, isDefaultLogo) {
+                albumArtBg.style.backgroundImage = `url('${url}')`;
+                if (isDefaultLogo) {
+                    albumArtBg.classList.add('default-logo-mode');
+                } else {
+                    albumArtBg.classList.remove('default-logo-mode');
+                }
+            }
 
             const tag = document.createElement('script');
             tag.src = "https://www.youtube.com/iframe_api";
@@ -252,7 +263,7 @@
             window.onYouTubeIframeAPIReady = function() {
                 ytPlayer = new YT.Player('yt-player-element', {
                     height: '100%', width: '100%', videoId: 'dQw4w9WgXcQ', 
-                    playerVars: { 'autoplay': 1, 'controls': 0, 'rel': 0, 'loop': 1, 'mute': 1, 'playsinline': 1, 'disablekb': 1, 'origin': window.location.origin },
+                    playerVars: { 'autoplay': 1, 'controls': 0, 'rel': 0, 'loop': 1, 'mute': 1, 'playsinline': 1, 'disablekb': 1, 'cc_load_policy': 0, 'iv_load_policy': 3, 'origin': window.location.origin },
                     events: {
                         'onReady': function(event) { event.target.mute(); isPlayerReady = true; if (currentTrackGlobal && currentArtistGlobal) { searchAndPlayVideo(currentTrackGlobal, currentArtistGlobal); } },
                         'onError': function(event) { 
@@ -375,7 +386,7 @@
                     const tester = new Image();
                     tester.onload = function() {
                         if (token !== artSearchToken) { resolve(false); return; }
-                        albumArtBg.style.backgroundImage = `url('${url}')`;
+                        setArtBackground(url, false);
                         resolve(true);
                     };
                     tester.onerror = function() { resolve(false); };
@@ -385,7 +396,7 @@
 
             async function getAlbumArtCascade(track, artist) {
                 const token = ++artSearchToken;
-                albumArtBg.style.backgroundImage = `url('${defaultLogoUrl}')`;
+                setArtBackground(defaultLogoUrl, true);
 
                 const cleanTrack = (track || "").replace(/\(.*?\)/g, "").replace(/\[.*?\]/g, "").trim();
                 const cleanArtist = (artist || "").replace(/\(.*?\)/g, "").replace(/\[.*?\]/g, "").trim();
@@ -454,7 +465,7 @@
 
                 // Última opción: Logo por defecto de la radio
                 if (token === artSearchToken) {
-                    albumArtBg.style.backgroundImage = `url('${defaultLogoUrl}')`;
+                    setArtBackground(defaultLogoUrl, true);
                 }
             }
 
@@ -465,7 +476,7 @@
                 if (!artist || trackUpper.includes("PRIMERA STEREO") || artistUpper.includes("PRIMERA STEREO") || trackUpper.includes("JINGLE")) {
                     artSearchToken++;
                     if (ytPlayer && ytPlayer.stopVideo) { try { ytPlayer.stopVideo(); } catch(e){} }
-                    albumArtBg.style.backgroundImage = `url('${defaultLogoUrl}')`;
+                    setArtBackground(defaultLogoUrl, true);
                     playerCard.classList.remove('video-mode');
                     playerCard.classList.add('art-mode');
                     hoverControl.classList.remove('controls-hidden');
@@ -565,7 +576,7 @@
                 if (track && artist) {
                     getAlbumArtCascade(track, artist);
                 } else {
-                    albumArtBg.style.backgroundImage = `url('${defaultLogoUrl}')`;
+                    setArtBackground(defaultLogoUrl, true);
                 }
             }
 
@@ -602,7 +613,7 @@
                             playerCard.classList.remove('video-mode');
                             playerCard.classList.add('art-mode');
                             hoverControl.classList.remove('controls-hidden');
-                            albumArtBg.style.backgroundImage = `url('${defaultLogoUrl}')`;
+                            setArtBackground(defaultLogoUrl, true);
                             searchAndPlayVideo(currentTrack, currentArtist);
                         }
                     }
