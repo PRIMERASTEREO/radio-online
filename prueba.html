@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <!-- Build v16 - Primera Stereo -->
+    <!-- Build v17 - Primera Stereo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>:::PRIMERA STEREO 📻 RADIO VIDEO ONLINE:::</title>
+    <title> 📻 PRIMERA STEREO RADIO VIDEO ONLINE 📻 </title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0b0c10">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -165,7 +165,7 @@
 
     <script>
         const banners = [
-            { img: "https://primerastereoprueba.netlify.app/El%20Arca%20Grill.png", link: "https://instagram.com/elarcagrillunico" },
+            { img: "https://primerastereoradiovideoonline.netlify.app/El%20Arca%20Grill.png", link: "https://instagram.com/elarcagrillunico" },
             { img: "https://primerastereo.netlify.app/disponible2.jpg", link: "https://api.whatsapp.com/send?phone=+5804127097429" },
             { img: "https://primerastereo.netlify.app/Alvacom%20Systems.jpg", link: "https://www.instagram.com/alvacomsystems" },
             { img: "https://primerastereo.netlify.app/KINESIOLOGIA2.gif", link: "https://www.instagram.com/nely_alvarez" },
@@ -210,7 +210,7 @@
             const streamUrl = 'https://primerastereo.stream.laut.fm/primerastereo';
             const metadataApiUrl = 'https://api.laut.fm/station/primerastereo/current_song';
             const defaultLogoUrl = 'https://primerastereoradiovideoonline.netlify.app/portada3.png'; 
-            const CACHE_PREFIX = 'yt_v5_';
+            const CACHE_PREFIX = 'yt_v6_';
             const MAX_CACHE_ENTRIES = 150;
             const KEY_STATE_STORAGE = 'yt_key_state_v1';
             
@@ -257,20 +257,20 @@
 
             function cleanupVideoCache() {
                 try {
-                    const v5Keys = [];
+                    const v6Keys = [];
                     for (let i = localStorage.length - 1; i >= 0; i--) {
                         const k = localStorage.key(i);
                         if (!k) continue;
-                        if (k.startsWith('yt_v1_') || k.startsWith('yt_v2_') || k.startsWith('yt_v3_') || k.startsWith('yt_v4_')) {
+                        if (k.startsWith('yt_v1_') || k.startsWith('yt_v2_') || k.startsWith('yt_v3_') || k.startsWith('yt_v4_') || k.startsWith('yt_v5_')) {
                             localStorage.removeItem(k);
                         } else if (k.startsWith(CACHE_PREFIX)) {
-                            v5Keys.push(k);
+                            v6Keys.push(k);
                         }
                     }
-                    if (v5Keys.length > MAX_CACHE_ENTRIES) {
-                        const excess = v5Keys.length - MAX_CACHE_ENTRIES;
+                    if (v6Keys.length > MAX_CACHE_ENTRIES) {
+                        const excess = v6Keys.length - MAX_CACHE_ENTRIES;
                         for (let i = 0; i < excess; i++) {
-                            localStorage.removeItem(v5Keys[i]);
+                            localStorage.removeItem(v6Keys[i]);
                         }
                     }
                 } catch (e) {}
@@ -541,23 +541,24 @@
                         const rawTitle = item.snippet.title || "";
                         const title = rawTitle.toUpperCase();
                         const channelTitle = (item.snippet.channelTitle || "");
-                        const isBlockedType = title.includes("COVER") ||
-                            title.includes("KARAOKE") ||
-                            title.includes("LYRICS") ||
-                            title.includes("LYRIC") ||
-                            title.includes("LETRA") ||
-                            title.includes("SUBTITLES") ||
-                            title.includes("SUBTITULADO") ||
-                            title.includes("REACCION") ||
-                            title.includes("REACCIÓN") ||
-                            title.includes("REACTION") ||
-                            title.includes("TUTORIAL") ||
-                            title.includes("INSTRUMENTAL") ||
-                            title.includes("LIVE") ||
-                            title.includes("EN VIVO") ||
-                            title.includes("MEGA JAM") ||
-                            title.includes("ZUMBA") ||
-                            title.includes("SALSATION");
+                        const isBlockedType =
+                            /\bCOVER\b/.test(title) ||
+                            /\bKARAOKE\b/.test(title) ||
+                            /\bLYRICS?\b/.test(title) ||
+                            /\bLETRA\b/.test(title) ||
+                            /\bSUBTITLES?\b/.test(title) ||
+                            /\bSUBTITULADO\b/.test(title) ||
+                            /\bSING ALONG\b/.test(title) ||
+                            /\bREACCION(ES)?\b/.test(title) ||
+                            /\bREACCIÓN\b/.test(title) ||
+                            /\bREACTION\b/.test(title) ||
+                            /\bTUTORIAL\b/.test(title) ||
+                            /\bINSTRUMENTAL\b/.test(title) ||
+                            /\bLIVE\b/.test(title) ||
+                            /\bEN VIVO\b/.test(title) ||
+                            /\bMEGA JAM\b/.test(title) ||
+                            /\bZUMBA\b/.test(title) ||
+                            /\bSALSATION\b/.test(title);
                         const matchesArtist = artistMatches(cleanArtist, rawTitle) || artistMatches(cleanArtist, channelTitle);
                         const matchesSong = trackMatches(cleanTrack, rawTitle);
                         return !isBlockedType && matchesArtist && matchesSong && isOfficialVideoCandidate(item);
@@ -565,7 +566,7 @@
 
                     const officialFirst = validVideos.find(v => {
                         const t = (v.snippet.title || "").toUpperCase();
-                        return t.includes("OFFICIAL VIDEO") || t.includes("VIDEO OFICIAL") || t.includes("OFFICIAL MUSIC VIDEO") || t.includes("VIDEOCLIP") || t.includes("M/V") || t.includes("MV");
+                        return t.includes("OFFICIAL VIDEO") || t.includes("VIDEO OFICIAL") || t.includes("OFFICIAL MUSIC VIDEO") || t.includes("VIDEOCLIP") || /\bM\/V\b/.test(t) || /\bMV\b/.test(t);
                     });
 
                     return { exhausted: false, video: officialFirst || validVideos[0] || null };
@@ -606,7 +607,7 @@
                 const cachedVideoId = localStorage.getItem(`${CACHE_PREFIX}${cacheKey}`);
                 
                 if (cachedVideoId) {
-                    console.log("Video recuperado del caché v5 (0 cuota consumida):", cachedVideoId);
+                    console.log("Video recuperado del caché v6 (0 cuota consumida):", cachedVideoId);
                     executeVideoLoad(cachedVideoId, resolvedTrack, resolvedArtist);
                     estaBuscandoVideo = false; 
                     return;
