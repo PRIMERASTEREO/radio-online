@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <!-- Build v12 - Primera Stereo -->
+    <!-- Build v13 - Primera Stereo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>:::PRIMERA STEREO 📻 RADIO VIDEO ONLINE:::</title>
     <link rel="manifest" href="manifest.json">
@@ -210,7 +210,7 @@
             const streamUrl = 'https://primerastereo.stream.laut.fm/primerastereo';
             const metadataApiUrl = 'https://api.laut.fm/station/primerastereo/current_song';
             const defaultLogoUrl = 'https://primerastereoradiovideoonline.netlify.app/portada3.png'; 
-            const CACHE_PREFIX = 'yt_v4_';
+            const CACHE_PREFIX = 'yt_v5_';
             const MAX_CACHE_ENTRIES = 150;
             const KEY_STATE_STORAGE = 'yt_key_state_v1';
             
@@ -257,20 +257,20 @@
 
             function cleanupVideoCache() {
                 try {
-                    const v4Keys = [];
+                    const v5Keys = [];
                     for (let i = localStorage.length - 1; i >= 0; i--) {
                         const k = localStorage.key(i);
                         if (!k) continue;
-                        if (k.startsWith('yt_v1_') || k.startsWith('yt_v2_') || k.startsWith('yt_v3_')) {
+                        if (k.startsWith('yt_v1_') || k.startsWith('yt_v2_') || k.startsWith('yt_v3_') || k.startsWith('yt_v4_')) {
                             localStorage.removeItem(k);
                         } else if (k.startsWith(CACHE_PREFIX)) {
-                            v4Keys.push(k);
+                            v5Keys.push(k);
                         }
                     }
-                    if (v4Keys.length > MAX_CACHE_ENTRIES) {
-                        const excess = v4Keys.length - MAX_CACHE_ENTRIES;
+                    if (v5Keys.length > MAX_CACHE_ENTRIES) {
+                        const excess = v5Keys.length - MAX_CACHE_ENTRIES;
                         for (let i = 0; i < excess; i++) {
-                            localStorage.removeItem(v4Keys[i]);
+                            localStorage.removeItem(v5Keys[i]);
                         }
                     }
                 } catch (e) {}
@@ -380,6 +380,29 @@
                 const expWords = exp.split(" ").filter(w => w.length > 2 && w !== "mix");
                 if (expWords.length === 0) return true;
                 return expWords.every(w => cand.includes(w));
+            }
+
+            function isOfficialVideoCandidate(item) {
+                const rawTitle = (item.snippet && item.snippet.title) ? item.snippet.title : "";
+                const channelTitle = (item.snippet && item.snippet.channelTitle) ? item.snippet.channelTitle : "";
+                const titleUpper = rawTitle.toUpperCase();
+                const channelUpper = channelTitle.toUpperCase();
+
+                const hasOfficialTag =
+                    titleUpper.includes("OFFICIAL VIDEO") ||
+                    titleUpper.includes("VIDEO OFICIAL") ||
+                    titleUpper.includes("OFFICIAL MUSIC VIDEO") ||
+                    titleUpper.includes("VIDEOCLIP") ||
+                    titleUpper.includes("VIDEO CLIP") ||
+                    /\bM\/V\b/.test(titleUpper) ||
+                    /\bMV\b/.test(titleUpper);
+
+                const hasOfficialChannel =
+                    channelUpper.includes("OFFICIAL") ||
+                    channelUpper.includes("VEVO") ||
+                    channelUpper.includes("MUSIC");
+
+                return hasOfficialTag || hasOfficialChannel;
             }
 
             function jsonpRequest(url, callbackParamName) {
@@ -530,15 +553,18 @@
                             title.includes("TUTORIAL") ||
                             title.includes("INSTRUMENTAL") ||
                             title.includes("LIVE") ||
-                            title.includes("EN VIVO");
+                            title.includes("EN VIVO") ||
+                            title.includes("MEGA JAM") ||
+                            title.includes("ZUMBA") ||
+                            title.includes("SALSATION");
                         const matchesArtist = artistMatches(cleanArtist, rawTitle) || artistMatches(cleanArtist, channelTitle);
                         const matchesSong = trackMatches(cleanTrack, rawTitle);
-                        return !isBlockedType && matchesArtist && matchesSong;
+                        return !isBlockedType && matchesArtist && matchesSong && isOfficialVideoCandidate(item);
                     });
 
                     const officialFirst = validVideos.find(v => {
                         const t = (v.snippet.title || "").toUpperCase();
-                        return t.includes("OFFICIAL VIDEO") || t.includes("VIDEO OFICIAL") || t.includes("OFFICIAL MUSIC VIDEO") || t.includes("M/V") || t.includes("MV");
+                        return t.includes("OFFICIAL VIDEO") || t.includes("VIDEO OFICIAL") || t.includes("OFFICIAL MUSIC VIDEO") || t.includes("VIDEOCLIP") || t.includes("M/V") || t.includes("MV");
                     });
 
                     return { exhausted: false, video: officialFirst || validVideos[0] || null };
@@ -573,20 +599,17 @@
                 const cachedVideoId = localStorage.getItem(`${CACHE_PREFIX}${cacheKey}`);
                 
                 if (cachedVideoId) {
-                    console.log("Video recuperado del caché v4 (0 cuota consumida):", cachedVideoId);
+                    console.log("Video recuperado del caché v5 (0 cuota consumida):", cachedVideoId);
                     executeVideoLoad(cachedVideoId, track, artist);
                     estaBuscandoVideo = false; 
                     return;
                 }
 
                 currentKeyIndex = loadKeyIndex();
-                console.log("🔍 Canción nueva. Buscando video en YouTube con Llave Índice: " + currentKeyIndex);
+                console.log("🔍 Canción nueva. Buscando video oficial en YouTube con Llave Índice: " + currentKeyIndex);
 
                 try {
-                    let result = await searchYoutubeCandidate(`${cleanArtist} ${cleanTrack} official video`, cleanArtist, cleanTrack);
-                    if (!result.exhausted && !result.video) {
-                        result = await searchYoutubeCandidate(`${cleanArtist} ${cleanTrack}`, cleanArtist, cleanTrack);
-                    }
+                    const result = await searchYoutubeCandidate(`${cleanArtist} ${cleanTrack} official video`, cleanArtist, cleanTrack);
 
                     if (result.exhausted) {
                         console.error("Todas las API Keys del rotador se han agotado hoy.");
