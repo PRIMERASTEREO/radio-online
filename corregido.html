@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <!-- Build v21 - Primera Stereo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title> 📻 PRIMERA STEREO RADIO VIDEO ONLINE 📻 </title>
+    <title> 📻 - PRIMERA STEREO RADIO VIDEO ONLINE 📻 </title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0b0c10">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -720,6 +720,29 @@
                 }
             }
             
+            const SYNC_DELAY_MS = 5000; // Ajusta según el adelanto que notes (ej. 3000 - 10000 ms)
+            let pendingTrackKey = "";
+            let pendingConfirmations = 0;
+            let syncTimeout = null;
+            let appliedTrackKey = "";
+
+            function applyTrackChange(currentArtist, currentTrack) {
+                currentArtistGlobal = currentArtist;
+                currentTrackGlobal = currentTrack;
+                appliedTrackKey = `${currentArtist}|||${currentTrack}`;
+
+                statusText.innerHTML = `<span class='metadata-artist'>${currentArtist}</span> - <span class='metadata-track'>${currentTrack}</span>`;
+
+                if (ytPlayer && ytPlayer.stopVideo) {
+                    try { ytPlayer.stopVideo(); } catch (e) {}
+                }
+                playerCard.classList.remove('video-mode');
+                playerCard.classList.add('art-mode');
+                hoverControl.classList.remove('controls-hidden');
+                setArtBackground(defaultLogoUrl, true);
+                searchAndPlayVideo(currentTrack, currentArtist);
+            }
+
             async function updateMetadata() {
                 try {
                     const response = await fetch(metadataApiUrl + '?t=' + new Date().getTime(), { cache: 'no-store' });
@@ -727,18 +750,41 @@
                     if (data && data.title) {
                         const currentTrack = data.title;
                         const currentArtist = (data.artist && data.artist.name) ? data.artist.name : 'PRIMERA STEREO';
-                        statusText.innerHTML = `<span class='metadata-artist'>${currentArtist}</span> - <span class='metadata-track'>${currentTrack}</span>`;
-                        if (currentArtist !== currentArtistGlobal || currentTrack !== currentTrackGlobal) {
-                            currentArtistGlobal = currentArtist; currentTrackGlobal = currentTrack;
-                            
-                            if (ytPlayer && ytPlayer.stopVideo) {
-                                try { ytPlayer.stopVideo(); } catch(e){}
+                        const incomingKey = `${currentArtist}|||${currentTrack}`;
+
+                        if (!appliedTrackKey) {
+                            applyTrackChange(currentArtist, currentTrack);
+                            return;
+                        }
+
+                        if (incomingKey === appliedTrackKey) {
+                            pendingTrackKey = "";
+                            pendingConfirmations = 0;
+                            if (syncTimeout) {
+                                clearTimeout(syncTimeout);
+                                syncTimeout = null;
                             }
-                            playerCard.classList.remove('video-mode');
-                            playerCard.classList.add('art-mode');
-                            hoverControl.classList.remove('controls-hidden');
-                            setArtBackground(defaultLogoUrl, true);
-                            searchAndPlayVideo(currentTrack, currentArtist);
+                            return;
+                        }
+
+                        if (incomingKey === pendingTrackKey) {
+                            pendingConfirmations++;
+                        } else {
+                            pendingTrackKey = incomingKey;
+                            pendingConfirmations = 1;
+                            if (syncTimeout) {
+                                clearTimeout(syncTimeout);
+                                syncTimeout = null;
+                            }
+                        }
+
+                        if (pendingConfirmations >= 2 && !syncTimeout) {
+                            syncTimeout = setTimeout(() => {
+                                syncTimeout = null;
+                                pendingTrackKey = "";
+                                pendingConfirmations = 0;
+                                applyTrackChange(currentArtist, currentTrack);
+                            }, SYNC_DELAY_MS);
                         }
                     }
                 } catch (error) { console.error(error); }
