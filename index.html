@@ -2,6 +2,12 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=de2d202b-8287-4e22-9488-62cf36bbef11
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=ffeef5e5-afe6-48f4-99b6-54ffcdfcac78
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
     <!-- Build v21 - Primera Stereo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title> 📻 PRIMERA STEREO RADIO VIDEO ONLINE 📻 </title>
@@ -77,6 +83,9 @@
         .volume-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #00d4ff; cursor: pointer; transition: transform 0.1s ease; }
         .volume-slider::-webkit-slider-thumb:hover { transform: scale(1.3); }
         .status-badge { position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 10px; font-size: 8pt; font-weight: bold; color: #ffffff; z-index: 10; width: 100%; max-width: 500px; padding: 10px 15px; background: rgba(20, 22, 26, 0.95); border-radius: 12px; min-height: 44px; border: 1px solid rgba(255, 255, 255, 0.15); margin-top: 6px; margin-bottom: 2px; box-shadow: 0 5px 15px rgba(0,0,0,0.5); overflow: hidden; flex-shrink: 0; }
+        .banner-header-row { width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 3px; }
+        .live-clock { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; background: rgba(20, 22, 26, 0.92); border: 1px solid rgba(0, 212, 255, 0.35); border-radius: 8px; color: #00d4ff; font-size: 8pt; font-weight: 700; letter-spacing: 0.5px; white-space: nowrap; flex-shrink: 0; text-shadow: 0 0 6px rgba(0, 212, 255, 0.35); }
+        .live-clock i { color: #fc7f03; font-size: 8pt; }
         .metadata-artist { color: #fc7f03 !important; font-weight: bold; }
         .metadata-separator { color: #ffffff !important; margin: 0 6px; }
         .metadata-track { color: #00d4ff !important; font-weight: bold; }
@@ -101,7 +110,7 @@
             .player-card { margin-top: -16px !important; }
             .status-badge { padding: 8px 14px; min-height: 38px; margin-top: 4px; margin-bottom: 2px; }
         }
-        @media (max-height: 660px) or (max-width: 480px) { .player-card, .status-badge { max-width: 340px; font-size: 8pt; } .player-card { height: 290px; } .header-logo-img { max-height: 96px; } .header-section { margin-bottom: -18px; } .play-btn { width: 55px; height: 55px; font-size: 20px; } .bars-container { height: 25px; } }
+        @media (max-height: 660px) or (max-width: 480px) { .player-card, .status-badge { max-width: 340px; font-size: 8pt; } .player-card { height: 290px; } .header-logo-img { max-height: 96px; } .header-section { margin-bottom: -18px; } .play-btn { width: 55px; height: 55px; font-size: 20px; } .bars-container { height: 25px; } .live-clock { padding: 2px 6px; font-size: 7.5pt; } }
     </style>
 </head>
 <body>
@@ -137,7 +146,10 @@
 
         <div class="footer-section">
             <div id="banner-container" style="width: 100%; max-width: 440px; margin: 0 auto 0px auto; display: flex; flex-direction: column; align-items: center; padding: 0 0px;">
-                <div style="font-size: 12px; color: #fc7f03 !important; font-weight: bold; font-family: Verdana; letter-spacing: 1px; margin-bottom: 2px; text-transform: uppercase;">Tu Publicidad Aquí</div>
+                <div class="banner-header-row">
+                    <div style="font-size: 12px; color: #fc7f03 !important; font-weight: bold; font-family: Verdana; letter-spacing: 1px; text-transform: uppercase;">Tu Publicidad Aquí</div>
+                    <div class="live-clock" id="live-clock" title="Hora actual"><i class="far fa-clock"></i><span id="clock-time">--:--:--</span></div>
+                </div>
                 <a id="ad-link" href="https://api.whatsapp.com/send?phone=+5804127097429" target="_blank" rel="noopener noreferrer" style="width: 100%; display: block;">
                     <img id="ad-banner" src="https://primerastereo.netlify.app/disponible3.jpg" alt="Tu Publicidad Aquí" style="width: 100%; height: 50px; object-fit: fill; border: 0; border-radius: 4px;">
                 </a>
@@ -150,6 +162,7 @@
                 <a href="https://www.tiktok.com/@primerastereo" class="social-btn tiktok" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i></a>
                 <a href="https://www.youtube.com/@PrimeraStereo" class="social-btn youtube" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
                 <a href="https://www.appcreator24.com/app3819260-6rbmq8" class="social-btn google-play" target="_blank" rel="noopener noreferrer"><i class="fab fa-google-play"></i></a>
+                <a class='social-btn google-play' href='https://primerastereoradiovideoonline.netlify.app/descargar' rel='noopener noreferrer' target='_blank'><i class="fab fa-google-play"></i></a>
                 <a href="https://wa.link/lplcl8" class="social-btn whatsapp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
             </div>
             <div class="copyright" style="margin-top: 0px; text-align: center; color: #ff7b00; font-size: 8px; font-family: sans-serif;">
@@ -203,6 +216,21 @@
                 bannerInterval = setInterval(updateBanners, 10000);
             }
         }
+
+        function updateLiveClock() {
+            const clockEl = document.getElementById('clock-time');
+            if (!clockEl) return;
+            const now = new Date();
+            let hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12;
+            clockEl.textContent = `${String(hours).padStart(2, '0')}:${minutes}:${seconds} ${ampm}`;
+        }
+        updateLiveClock();
+        setInterval(updateLiveClock, 1000);
 
         document.addEventListener('DOMContentLoaded', function() {
             const audioPlayer = new Audio();
@@ -360,7 +388,7 @@
                 return (str || "")
                     .toLowerCase()
                     .normalize("NFD")
-                    .replace(/[\u0300-\u036f]/g, "")
+                    .replace(/[̀-ͯ]/g, "")
                     .replace(/\(.*?\)|\[.*?\]/g, "")
                     .replace(/[^a-z0-9\s]/g, " ")
                     .replace(/\s+/g, " ")
@@ -401,8 +429,8 @@
                     titleUpper.includes("OFFICIAL MUSIC VIDEO") ||
                     titleUpper.includes("VIDEOCLIP") ||
                     titleUpper.includes("VIDEO CLIP") ||
-                    /\bM\/V\b/.test(titleUpper) ||
-                    /\bMV\b/.test(titleUpper);
+                    /M\/V/.test(titleUpper) ||
+                    /MV/.test(titleUpper);
 
                 const hasOfficialChannel =
                     channelUpper.includes("OFFICIAL") ||
@@ -551,25 +579,25 @@
                         const title = rawTitle.toUpperCase();
                         const channelTitle = (item.snippet.channelTitle || "");
                         const isBlockedType =
-                            /\bCOVER\b/.test(title) ||
-                            /\bKARAOKE\b/.test(title) ||
-                            /\bLYRICS?\b/.test(title) ||
-                            /\bLETRA\b/.test(title) ||
-                            /\bSUBTITLES?\b/.test(title) ||
-                            /\bSUBTITULADO\b/.test(title) ||
-                            /\bSING ALONG\b/.test(title) ||
-                            /\bREACCION(ES)?\b/.test(title) ||
-                            /\bREACCIÓN\b/.test(title) ||
-                            /\bREACTION\b/.test(title) ||
-                            /\bTUTORIAL\b/.test(title) ||
-                            /\bINSTRUMENTAL\b/.test(title) ||
-                            /\bLIVE\b/.test(title) ||
-                            /\bEN VIVO\b/.test(title) ||
-                            /\bENVIVO\b/.test(title) ||
-                            /\bAUDIO\b/.test(title) ||
-                            /\bMEGA JAM\b/.test(title) ||
-                            /\bZUMBA\b/.test(title) ||
-                            /\bSALSATION\b/.test(title);
+                            /COVER/.test(title) ||
+                            /KARAOKE/.test(title) ||
+                            /LYRICS?/.test(title) ||
+                            /LETRA/.test(title) ||
+                            /SUBTITLES?/.test(title) ||
+                            /SUBTITULADO/.test(title) ||
+                            /SING ALONG/.test(title) ||
+                            /REACCION(ES)?/.test(title) ||
+                            /REACCIÓN/.test(title) ||
+                            /REACTION/.test(title) ||
+                            /TUTORIAL/.test(title) ||
+                            /INSTRUMENTAL/.test(title) ||
+                            /LIVE/.test(title) ||
+                            /EN VIVO/.test(title) ||
+                            /ENVIVO/.test(title) ||
+                            /AUDIO/.test(title) ||
+                            /MEGA JAM/.test(title) ||
+                            /ZUMBA/.test(title) ||
+                            /SALSATION/.test(title);
                         const matchesArtist = artistMatches(cleanArtist, rawTitle) || artistMatches(cleanArtist, channelTitle);
                         const matchesSong = trackMatches(cleanTrack, rawTitle);
                         return !isBlockedType && matchesArtist && matchesSong && isOfficialVideoCandidate(item, cleanArtist);
@@ -577,7 +605,7 @@
 
                     const officialFirst = validVideos.find(v => {
                         const t = (v.snippet.title || "").toUpperCase();
-                        return t.includes("OFFICIAL VIDEO") || t.includes("VIDEO OFICIAL") || t.includes("OFFICIAL MUSIC VIDEO") || t.includes("VIDEOCLIP") || /\bM\/V\b/.test(t) || /\bMV\b/.test(t);
+                        return t.includes("OFFICIAL VIDEO") || t.includes("VIDEO OFICIAL") || t.includes("OFFICIAL MUSIC VIDEO") || t.includes("VIDEOCLIP") || /M\/V/.test(t) || /MV/.test(t);
                     });
 
                     return { exhausted: false, video: officialFirst || validVideos[0] || null };
